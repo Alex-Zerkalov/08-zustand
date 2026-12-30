@@ -6,7 +6,7 @@ import {
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { cache } from "react";
-import { fetchNoteById } from "@/lib/api/notes";
+import { fetchNoteById } from "@/lib/api";
 import { createMetadata } from "@/lib/metadata";
 import NoteDetailsClient from "./NoteDetails.client";
 
