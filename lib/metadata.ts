@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-const OG_IMAGE = "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg";
+export const OG_IMAGE =
+  "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg";
 
 // Адресу продакшн-домену Vercel передає під час збірки
 export const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL

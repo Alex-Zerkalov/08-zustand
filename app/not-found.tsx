@@ -1,11 +1,22 @@
-import { createMetadata } from "@/lib/metadata";
+import type { Metadata } from "next";
+import { OG_IMAGE, SITE_URL } from "@/lib/metadata";
 import css from "./Home.module.css";
 
-export const metadata = createMetadata({
-  title: "Page not found | NoteHub",
-  description: "The page you are looking for does not exist.",
-  path: "/not-found",
-});
+const title = "Page not found | NoteHub";
+const description = "The page you are looking for does not exist.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: `${SITE_URL}/not-found`,
+    siteName: "NoteHub",
+    type: "website",
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: title }],
+  },
+};
 
 export default function NotFound() {
   return (

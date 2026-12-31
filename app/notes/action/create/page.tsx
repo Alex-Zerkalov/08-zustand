@@ -1,12 +1,23 @@
+import type { Metadata } from "next";
 import NoteForm from "@/components/NoteForm/NoteForm";
-import { createMetadata } from "@/lib/metadata";
+import { OG_IMAGE, SITE_URL } from "@/lib/metadata";
 import css from "./CreateNote.module.css";
 
-export const metadata = createMetadata({
-  title: "Create note | NoteHub",
-  description: "Create a new note. The draft is saved while you type.",
-  path: "/notes/action/create",
-});
+const title = "Create note | NoteHub";
+const description = "Create a new note. The draft is saved while you type.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: `${SITE_URL}/notes/action/create`,
+    siteName: "NoteHub",
+    type: "website",
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: title }],
+  },
+};
 
 export default function CreateNote() {
   return (
